@@ -1,0 +1,43 @@
+appId: com.timebridge.app
+productName: 时区桥
+copyright: Copyright © 2026 TimeBridge
+directories:
+  buildResources: build
+  output: release
+files:
+  - out/**
+  - package.json
+extraResources:
+  - from: build/icon.png
+    to: icon.png
+# 只保留中英文语言包，其余 53 个 .pak 不打包
+electronLanguages:
+  - zh-CN
+  - en-US
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+nsis:
+  artifactName: TimeBridge-${version}-setup.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 时区桥
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerLanguages:
+    - zh_CN
+portable:
+  artifactName: TimeBridge-${version}-portable.${ext}
+mac:
+  icon: build/icon.png
+linux:
+  icon: build/icons

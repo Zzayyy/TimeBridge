@@ -1,0 +1,8 @@
+node_modules
+out
+dist
+release
+release-win7
+.DS_Store
+*.log
+shot-*.png

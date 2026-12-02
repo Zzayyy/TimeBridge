@@ -1,0 +1,40 @@
+# Win7/8/8.1 兼容版：Electron 22 是最后一个支持这些系统的版本
+# 用法：npm run build:win7
+appId: com.timebridge.app
+productName: 时区桥
+copyright: Copyright © 2026 TimeBridge
+electronVersion: 22.3.27
+directories:
+  buildResources: build
+  output: release-win7
+files:
+  - out/**
+  - package.json
+extraResources:
+  - from: build/icon.png
+    to: icon.png
+electronLanguages:
+  - zh-CN
+  - en-US
+win:
+  icon: build/icon.ico
+  artifactName: TimeBridge-${version}-win7-${arch}.${ext}
+  target:
+    - target: nsis
+      arch:
+        - ia32
+    - target: zip
+      arch:
+        - ia32
+nsis:
+  artifactName: TimeBridge-${version}-win7-setup.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 时区桥
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerLanguages:
+    - zh_CN
